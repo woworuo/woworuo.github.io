@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 124" fill="none">
+  <defs>
+    <g id="node"><circle r="4.2" stroke="#518b76" stroke-width="1.3" fill="#f5f9f6"/></g>
+    <g id="hit"><circle r="5.5" fill="#2b705e" stroke="#f9fcf8" stroke-width="1.5"/></g>
+  </defs>
+  <g stroke="#7ca796" stroke-width="1" stroke-linejoin="round">
+    <path d="M21 61 51 26 82 45 96 12 133 30 172 16 198 40 228 32 238 74 202 92 177 110 146 92 111 111 78 86 43 99Z"/>
+    <path d="M21 61 61 63 51 26 96 12M43 99 61 63 78 86 82 45 61 63M111 111 109 68 78 86 146 92M109 68 82 45 133 30 109 68 146 92 177 65 202 92 198 40 238 74M177 110 177 65 172 16 154 49 133 30M177 65 198 40 154 49 109 68"/>
+    <path d="M228 32 202 92 146 92M78 86 43 99"/>
+  </g>
+  <circle cx="144" cy="64" r="42" stroke="#317763" stroke-dasharray="4 3" fill="#cfe7d9" fill-opacity=".43"/>
+  <path stroke="#296f5d" stroke-width="1.9" d="M21 61 61 63 109 68 154 49 177 65 146 92 109 68"/>
+  <path stroke="#306f5f" stroke-width="1" stroke-dasharray="2.5 2" d="M109 68 144 64 177 65M146 92 144 64 154 49M144 64 133 30"/>
+  <use href="#node" x="51" y="26"/><use href="#node" x="43" y="99"/><use href="#node" x="78" y="86"/><use href="#node" x="82" y="45"/><use href="#node" x="96" y="12"/><use href="#node" x="111" y="111"/><use href="#node" x="172" y="16"/><use href="#node" x="177" y="110"/><use href="#node" x="198" y="40"/><use href="#node" x="202" y="92"/><use href="#node" x="228" y="32"/><use href="#node" x="238" y="74"/>
+  <use href="#hit" x="21" y="61"/><use href="#hit" x="61" y="63"/><use href="#hit" x="109" y="68"/><use href="#hit" x="133" y="30"/><use href="#hit" x="154" y="49"/><use href="#hit" x="146" y="92"/><use href="#hit" x="177" y="65"/>
+  <circle cx="144" cy="64" r="6.5" fill="#cb6446" stroke="#fffaf3" stroke-width="2"/>
+</svg>

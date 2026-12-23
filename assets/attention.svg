@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 124" fill="none">
+  <defs>
+    <g id="token" stroke="#397966" stroke-width="1.5"><circle r="5.5" fill="#f8fbf8"/></g>
+    <g id="hot"><circle r="6.2" fill="#276758"/><circle r="2.2" fill="#f3fcf7"/></g>
+    <g id="column"><use href="#token" y="14"/><use href="#token" y="38"/><use href="#token" y="62"/><use href="#token" y="86"/><use href="#token" y="110"/></g>
+  </defs>
+  <g opacity=".69" stroke="#86ab9d" stroke-width=".85">
+    <path d="M48 26 100 38M48 26 100 110M48 50 100 14M48 50 100 62M48 50 100 86M48 74 100 38M48 74 100 62M48 74 100 110M48 98 100 14M48 98 100 86M48 98 100 110"/>
+    <path d="M100 14 158 14M100 14 158 62M100 14 158 86M100 38 158 110M100 38 158 62M100 38 158 14M100 62 158 14M100 62 158 38M100 62 158 110M100 86 158 62M100 86 158 38M100 86 158 86M100 110 158 14M100 110 158 62M100 110 158 110"/>
+    <path d="M158 14 210 38M158 14 210 62M158 38 210 62M158 38 210 86M158 62 210 86M158 62 210 62M158 86 210 38M158 86 210 86M158 110 210 38M158 110 210 86"/>
+  </g>
+  <path d="M48 26 100 14 158 38 210 38M48 74 100 86 158 110 210 62M48 50 100 38 158 86 210 62M48 98 100 62 158 62 210 38" stroke="#337764" stroke-width="1.6"/>
+  <g stroke="#649684" stroke-dasharray="2.5 3.5"><path d="M21 26H41M21 50H41M21 74H41M21 98H41M218 38H239M218 62H239M218 86H239"/></g>
+  <use href="#token" x="48" y="26"/><use href="#hot" x="48" y="50"/><use href="#token" x="48" y="74"/><use href="#token" x="48" y="98"/>
+  <use href="#column" x="100"/><use href="#column" x="158"/>
+  <use href="#hot" x="100" y="14"/><use href="#hot" x="100" y="38"/><use href="#hot" x="100" y="86"/>
+  <use href="#hot" x="158" y="38"/><use href="#hot" x="158" y="62"/><use href="#hot" x="158" y="86"/>
+  <use href="#token" x="210" y="38"/><use href="#hot" x="210" y="62"/><use href="#token" x="210" y="86"/>
+</svg>
