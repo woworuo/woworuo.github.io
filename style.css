@@ -1,325 +1,225 @@
 @font-face {
-  font-family: Signature;
-  src: url(assets/fonts/name.woff2) format("woff2");
+  font-family: "Page Serif SC";
+  src: url("assets/fonts/serif-sc.woff2") format("woff2");
+  font-weight: 200 900;
   font-display: swap;
+  unicode-range: U+3000-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
-@font-face {
-  font-family: Headings;
-  src: url(assets/fonts/headings.woff2) format("woff2");
-  font-display: swap;
-  font-weight: 700;
-}
+
 :root {
   color-scheme: light;
-  --paper: #fbfaf6;
-  --surface: #fffefa;
-  --text: #303f3b;
-  --ink: #162f2a;
-  --green: #205f50;
-  --action: #1d594b;
-  --on-action: #fff;
-  --muted: #63766f;
-  --secondary: #495b55;
-  --line: #d9dfd8;
-  --tint: #eaf1eb;
-  --edge: #a3b9b0;
-  --bar: 76px;
-  --serif: Georgia, "Times New Roman", Headings, "Songti SC", SimSun, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --paper: #fff;
+  --ink: #222;
+  --muted: #636363;
+  --rule: #e8e8e8;
+  --underline: #bcbcbc;
+  --bullet: #929292;
+  --gutter: clamp(32px, 3.35vw, 64px);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+    "Page Serif SC", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
+
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #11201f;
-  --surface: #192b29;
-  --text: #d4ded9;
-  --ink: #f4f5eb;
-  --green: #a0d8c1;
-  --action: #97d0b8;
-  --on-action: #112822;
-  --muted: #a2b9b0;
-  --secondary: #bdd0c6;
-  --line: #334b45;
-  --tint: #243f37;
-  --edge: #5f8578;
+  --paper: #171717;
+  --ink: #eee;
+  --muted: #b4b4b4;
+  --rule: #383838;
+  --underline: #727272;
+  --bullet: #999;
 }
+
 * { box-sizing: border-box }
-html { scroll-padding-top: calc(var(--bar) + 28px); scroll-behavior: smooth }
+html { scroll-padding-top: 2rem }
 body, h1, h2, h3, p, ul, dl, dd { margin: 0 }
 body {
-  font: 16px/1.85 var(--sans);
+  font: 440 17px/1.78 var(--serif);
+  color: var(--ink);
   background: var(--paper);
-  color: var(--text);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
-::selection { background: #cde4d8; color: #183c31 }
-a { text-decoration: none; color: inherit }
-button { font: inherit; background: none; color: inherit; padding: 0; border: none; cursor: pointer }
-button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
-:focus-visible { outline: 3px solid var(--green); outline-offset: 5px }
+html:lang(en) body { font-weight: 400; line-height: 1.6 }
+a, .topics summary span {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--underline);
+  text-underline-offset: .21em;
+  text-decoration-skip-ink: auto;
+}
+button, summary, a { cursor: pointer; touch-action: manipulation }
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+button, a, summary { transition: color .16s ease, text-decoration-color .16s ease }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+.skip { position: fixed; top: -100px; left: 20px; padding: 8px; z-index: 1; background: var(--paper) }
+.skip:focus { top: 10px }
 ul { list-style: none; padding: 0 }
-img { display: block; height: auto }
-.symbols { position: absolute; width: 0; height: 0; overflow: hidden }
-.icon {
-  flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor;
-  stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round;
-}
-.wrap { width: min(1136px, 87%); margin-inline: auto }
-.skip { position: fixed; left: 1rem; top: -6rem; z-index: 10; background: var(--surface); padding: .5rem 1rem }
-.skip:focus { top: 1rem }
-header {
-  position: sticky; top: 0; z-index: 3; background: var(--paper);
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
-  backdrop-filter: blur(15px); border-bottom: 1px solid var(--line);
-}
-.topbar, .brand, nav, .controls, .controls button, .actions, .btn, footer, footer a { display: flex; align-items: center }
-.topbar { height: var(--bar); justify-content: space-between }
-.brand { font: bold 24px/1 var(--serif); letter-spacing: -.7px; gap: 10px; color: var(--ink) }
-.brand img { width: 49px }
-nav { gap: clamp(26px, 3.1vw, 48px); height: 100%; margin-right: 4.5% }
-nav a { position: relative; font-size: 15px; font-weight: 500; padding: 10px 0; white-space: nowrap }
-nav a[aria-current] { color: var(--green); font-weight: 650 }
-nav a[aria-current]::after {
-  position: absolute; content: ""; inset: auto 12% 1px; height: 2.5px;
-  border-radius: 3px; background: var(--green);
-}
-.controls { gap: 14px; color: var(--ink) }
-.controls button { justify-content: center; gap: 7px; min-height: 40px; font-size: 14px; font-weight: 600 }
-.controls .icon { width: 19px; height: 19px }
-#theme { position: relative; width: 39px; padding-left: 12px }
-#theme::before { content: ""; position: absolute; left: 0; height: 17px; border-left: 1px solid var(--line) }
-#theme .icon { width: 21px; height: 21px }
-#toggle, .dark-only, [data-theme="dark"] .light-only { display: none }
-[data-theme="dark"] .dark-only { display: inline-block }
-#about { position: relative; padding: clamp(52px, 4.65vw, 70px) 0 clamp(54px, 5vw, 78px) }
-.intro { width: 50%; max-width: 548px }
-.landscape {
-  position: absolute; z-index: -1; top: 50%; right: -5.7%; width: 60.5%;
-  transform: translateY(-50%); mix-blend-mode: multiply;
-  filter: brightness(1.035) saturate(.93);
-  mask-image: linear-gradient(to right, transparent, #000 17%, #000 92%, transparent);
-}
-[data-theme="dark"] .landscape {
-  filter: brightness(1.04) invert(1) hue-rotate(180deg) brightness(1.05) grayscale(.38);
-  mix-blend-mode: screen; opacity: .85;
-}
-[data-theme="dark"] :is(.brand img, .diagram) { filter: invert(1) hue-rotate(156deg) brightness(1.3) }
-h1 { display: flex; align-items: center; font-weight: 400; line-height: 1; margin: 0 0 24px -5px }
-.signature { font: 400 clamp(66px, 5.65vw, 82px)/1 Signature, STKaiti, KaiTi, serif; color: var(--ink); letter-spacing: .025em }
-.seal {
-  background: #b94c37; color: #fff5e8; font: 400 14px/1.02 Signature, KaiTi, serif;
-  transform: rotate(3deg); border: 1px solid #b94c37; border-radius: 3px 2px 4px 2px;
-  padding: 2px 1px 1px; box-shadow: inset 0 0 0 1px var(--paper);
-  margin: 9px 20px 0 4px;
-}
-.roman { font: italic 30px/1.2 var(--serif); color: var(--muted); margin-top: 16px; white-space: nowrap }
-.affiliations { display: grid; gap: 8px; line-height: 1.65 }
-.affiliations li { display: flex; gap: 12px; align-items: flex-start; text-wrap: balance }
-.affiliations .icon { color: var(--green); margin-top: 3px }
-.bio { margin: 20px 0 26px; font-size: 16.5px; color: var(--secondary); line-height: 1.95; max-width: 535px; text-wrap: balance }
-.bio strong { color: var(--green); font-weight: 650 }
-.actions { gap: 14px }
-.btn {
-  border: 1px solid var(--edge); border-radius: 8px; justify-content: center; gap: 10px;
-  font-size: 15px; font-weight: 550; color: var(--green); line-height: 1.4;
-  height: 45px; padding: 0 21px; transition: background .2s, transform .2s;
-}
-.btn .icon { width: 18px; height: 18px }
-.primary { background: var(--action); border-color: var(--action); color: var(--on-action) }
-.primary .icon { stroke-width: 2 }
-.block + .block { margin-top: 72px }
-h2 { font: 700 30px/1.4 var(--serif); letter-spacing: .035em; color: var(--ink); display: flex; gap: 16px; align-items: baseline; margin-bottom: 28px }
-h2 i { font: italic 20px/1.3 var(--serif); letter-spacing: .005em; color: var(--muted) }
-.block h2::after { align-self: center; content: ""; flex: 1; margin-left: 8px; border-top: 1px solid var(--line) }
-h3 { font-size: 20px; font-weight: 650; line-height: 1.55; color: var(--ink); text-wrap: pretty }
-.interests { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px }
-.interests article {
-  border: 1px solid var(--line); border-radius: 15px; padding: 25px 26px 27px;
-  background: var(--surface); box-shadow: 0 3px 9px rgb(26 52 46 / 2%);
-}
-.diagram { display: block; object-fit: contain; height: 119px; max-width: 100%; margin: 0 auto 18px }
-.interests h3 { margin-bottom: 10px }
-.interests p, .project p, .degrees p { font-size: 15.5px; line-height: 1.9; color: var(--secondary); text-wrap: pretty }
-.project { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; padding: 6px 0 27px }
-.project + .project { border-top: 1px solid var(--line); padding-top: 31px }
-.project:last-child { padding-bottom: 0 }
-.tile { display: grid; place-items: center; width: 50px; height: 50px; background: var(--tint); color: var(--green); border-radius: 13px }
-.tile .icon { width: 26px; height: 26px; stroke-width: 1.55 }
-.project-head { display: flex; align-items: baseline; justify-content: space-between; gap: .7em; margin-bottom: 9px }
-.project-head span { color: var(--muted); font-size: 14px; flex: none }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px }
-.tags li { background: var(--tint); padding: 2px 10px; color: var(--green); font-size: 13px; font-weight: 500; border-radius: 5px }
-summary, .more a { font-size: 14px; font-weight: 600; color: var(--green) }
-summary { list-style: none; cursor: pointer; display: flex; gap: 10px; width: fit-content; align-items: center; min-height: 34px }
+summary { list-style: none }
 summary::-webkit-details-marker { display: none }
-summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg) }
-details[open] summary::after { transform: translateY(2px) rotate(225deg) }
-.more { padding: 19px 24px; border-left: 3px solid var(--edge); margin: 10px 0; background: var(--surface) }
-.more p + * { margin-top: 10px }
-.more a { display: inline-block; text-decoration: underline; text-underline-offset: 4px }
-table { width: 100%; font-size: 15px; border-collapse: collapse; text-align: left }
-th, td { padding: 7px 0 }
-th { font-weight: 550; color: var(--muted) }
-td { border-top: 1px solid var(--line); font-variant-numeric: tabular-nums }
-td:not(:first-child), th:not(:first-child) { text-align: right; color: var(--green) }
-.award-list li { padding: 16px 0; display: grid; gap: 14px; grid-template-columns: auto minmax(0,1fr) auto; align-items: center }
-.award-list li + li, .skills div + div { border-top: 1px solid var(--line) }
-.award-list .icon { color: #ac7343; width: 23px; height: 23px }
-[data-theme="dark"] .award-list .icon { color: #e7b781 }
-.award-list strong, dt { color: var(--green); font-weight: 600 }
-.skills div { display: grid; grid-template-columns: minmax(235px, 24%) 1fr; padding: 13px 0 }
-.skills dd { color: var(--secondary) }
-footer { margin-top: 72px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); padding: 28px 0 40px; justify-content: space-between }
-footer a { gap: 5px }
-footer .icon { transform: rotate(180deg); width: 16px; height: 16px }
-dialog { width: min(490px, 92%); padding: 36px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; color: var(--text) }
-dialog::backdrop { background: #101f1d69; backdrop-filter: blur(4px) }
-html:has(dialog[open]) { overflow: hidden }
-dialog h2 { font-size: 26px }
-dialog form { position: absolute; top: 20px; right: 20px }
-dialog button { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50% }
-.degrees { margin-left: 7px; border-left: 1px solid var(--edge); padding-left: 24px }
-.degrees article { position: relative }
-.degrees article::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--green); position: absolute; left: -30px; top: 10px }
-.degrees span { font-size: 14px; color: var(--green) }
-.degrees h3 { font-size: 18px; margin: 2px 0 5px }
-.degrees article + article { margin-top: 24px }
-html:lang(en) h2 i { display: none }
-html:lang(en) h2 { letter-spacing: normal }
-html:lang(en) .affiliations { line-height: 1.55 }
-html:lang(en) .bio, html:lang(en) article p { line-height: 1.75 }
-html:lang(en) .interests h3 { font-size: 18px }
-@media (hover: hover) {
-  .btn:hover { background: var(--tint); transform: translateY(-2px) }
-  .primary:hover { background: color-mix(in srgb, var(--action), var(--ink) 23%) }
-  nav a:hover, .controls button:hover, footer a:hover { color: var(--green) }
-  dialog button:hover { background: var(--tint) }
-  summary:hover span { text-decoration: underline; text-underline-offset: 4px }
+img { display: block; max-width: 100%; height: auto }
+section + section { margin-top: 56px }
+p + p, .extended { margin-top: 21px }
+h2 { font-size: 23px; line-height: 1.4; font-weight: 680; letter-spacing: -.022em; margin-bottom: 19px }
+h3 { font-size: 1em; font-weight: 670; margin: 19px 0 6px }
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 41%);
+  justify-content: space-between;
+  gap: 7%;
+  align-items: start;
+  max-width: 1490px;
+  margin: 0 auto;
+  padding: var(--gutter);
 }
-@media (max-width: 1150px) {
-  .wrap { width: 90% }
-  .landscape { right: -4%; width: 57% }
-  .intro { width: 51% }
-  .interests { gap: 16px }
-  .interests article { padding: 22px 20px }
-  .interests h3 { font-size: 18px }
-  .diagram { height: 101px }
-  .bio, .affiliations { font-size: 15.5px }
-  .roman { font-size: 26px }
+aside {
+  position: sticky;
+  top: var(--gutter);
+  display: flex;
+  justify-content: end;
+  height: calc(100vh - 2 * var(--gutter));
+  height: calc(100svh - 2 * var(--gutter));
 }
-@media (max-width: 960px) {
-  :root { --bar: 68px }
-  .brand { font-size: 21px; gap: 6px }
-  .brand img { width: 40px }
-  nav { gap: 22px; margin: 0 }
-  nav a { font-size: 14px }
-  .landscape { width: 54%; right: -4% }
-  .intro { width: 55% }
-  .signature { font-size: 56px }
-  .roman { font-size: 24px }
-  .affiliations li { gap: 8px }
-  .bio, .affiliations { font-size: 15px }
-  .interests article { padding: 18px 16px }
-  .interests h3 { font-size: 17px }
-  .interests p { font-size: 14.5px }
-  .block + .block { margin-top: 55px }
-  .project-head { display: block }
-  .project-head span { display: block; margin-top: 3px }
+aside img {
+  height: 100%;
+  width: auto;
+  aspect-ratio: .653;
+  object-fit: cover;
+  object-position: 52% 53%;
+  border-radius: 9px;
+  outline: 1px solid #1717170d;
+  outline-offset: -1px;
 }
-@media (max-width: 820px) {
-  #toggle { display: flex; width: 32px }
-  #toggle .icon { width: 23px; height: 23px }
-  nav {
-    display: none; position: absolute; inset: calc(100% + 1px) 0 auto; padding: 10px 5% 20px;
-    background: var(--paper); height: auto; box-shadow: 0 15px 20px #1529250c;
-    border-bottom: 1px solid var(--line);
-  }
-  header.open nav { display: grid; gap: 0 }
-  nav a { display: block; padding: 10px 0; font-size: 16px }
-  nav a[aria-current]::after { inset: 50% 3px auto auto; width: 7px; height: 7px; border-radius: 100% }
-  .interests { grid-template-columns: 1fr }
-  .interests article { display: grid; grid-template-columns: minmax(170px, 32%) 1fr; column-gap: 24px; padding: 24px }
-  .diagram { grid-row: span 2; align-self: center; margin: 0 auto; width: 100% }
-  .interests h3 { font-size: 19px; margin-bottom: 6px }
-  .interests p { font-size: 15px }
-  .intro { width: 59% }
-  .landscape { width: 51% }
-  .skills div { grid-template-columns: 200px 1fr }
+[data-theme="dark"] aside img { filter: brightness(.86) }
+
+header, .bio-bar, .controls, .bio-bar [role="group"], footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-@media (max-width: 700px) {
-  :root { --bar: 62px }
-  .wrap { width: 89% }
-  .brand { font-size: 20px; gap: 5px }
-  .brand img { width: 37px }
-  .controls { gap: 10px }
-  .controls button { font-size: 13px }
-  .controls .icon { width: 17px; height: 17px }
-  #theme { padding-left: 9px; width: 36px }
-  #about { padding: 36px 0 30px; display: flex; flex-direction: column; align-items: center }
-  .intro { width: 100%; max-width: none }
-  .landscape { position: relative; inset: auto; transform: none; width: min(105%, 440px); margin-top: 10px }
-  h1 { margin-bottom: 20px }
-  .signature { font-size: clamp(47px, 13vw, 62px) }
-  .seal { font-size: 11px; margin: 5px 12px 0 2px }
-  .roman { font-size: clamp(20px, 5.6vw, 26px); margin-top: 9px }
-  .affiliations { font-size: 14px }
-  .affiliations .icon { width: 17px; height: 17px }
-  .bio { margin: 16px 0 19px; font-size: 15px; line-height: 1.85; max-width: none }
-  .actions { gap: 12px }
-  .btn { height: 42px; padding: 0 17px; font-size: 14px; gap: 8px }
-  h2 { font-size: 25px; gap: 12px; margin-bottom: 20px }
-  h2 i { font-size: 17px }
-  .block h2::after { margin-left: 2px }
-  .block + .block { margin-top: 48px }
-  .project { display: block; padding: 4px 0 20px }
-  .project + .project { padding-top: 22px }
-  .project-head { margin-bottom: 12px; margin-left: 53px; min-height: 50px }
-  .project-head span { font-size: 13px }
-  .tile { width: 40px; height: 40px; float: left; border-radius: 10px; margin-top: 3px }
-  .tile .icon { width: 21px; height: 21px }
-  .project h3, .degrees h3 { font-size: 17px }
-  .project p, .degrees p { font-size: 15px; line-height: 1.8 }
-  .tags { gap: 6px; margin: 12px 0 7px }
-  .tags li { font-size: 12px; padding: 2px 8px }
-  .more { padding: 14px; margin-top: 4px }
+h1 {
+  font: 700 42px/1.16 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: -.046em;
+}
+h1 a { color: var(--ink); text-decoration: none }
+.controls, .bio-bar, .meta, footer { font: 400 14px/1.5 var(--sans); color: var(--muted) }
+.controls { gap: 7px }
+.controls button { display: grid; place-items: center; min-width: 35px; min-height: 40px }
+.together { white-space: nowrap }
+#theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+.sun, [data-theme="dark"] .moon { display: none }
+[data-theme="dark"] .sun { display: inline }
+.bio-bar { margin: 32px 0 20px; border-bottom: 1px solid var(--rule) }
+.bio-bar h2 { font: inherit; letter-spacing: normal; margin: 0 }
+.bio-bar [role="group"] { gap: 18px }
+.bio-bar button { position: relative; padding-block: 11px; min-width: 2em }
+.bio-bar button[aria-pressed="true"] { color: var(--ink) }
+.bio-bar button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: currentColor;
+}
+html:lang(zh) #bio > [lang="en"], html:lang(en) #bio > [lang="zh-CN"], #bio:not(.long) .extended { display: none }
+
+.topics summary { position: relative; padding-left: 21px; width: fit-content; line-height: 1.95 }
+.topics summary::before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  top: calc(.975em - 3px);
+  left: 2px;
+  background: var(--bullet);
+}
+.topics [open] summary span { color: var(--ink); text-decoration-color: currentColor }
+.topics [open] summary::before { background: var(--ink) }
+.research-detail {
+  display: grid;
+  grid-template-columns: 1fr 32%;
+  align-items: center;
+  gap: 22px;
+  padding: 12px 0 19px 21px;
+  font-size: 16px;
+}
+.diagram { filter: grayscale(1); width: 100% }
+[data-theme="dark"] .diagram { filter: grayscale(1) invert(1) }
+
+.project, .award-list li, .skills div { border-top: 1px solid var(--rule) }
+.project:last-child, .award-list, .skills { border-bottom: 1px solid var(--rule) }
+.project summary, .award-list li, .skills div {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  justify-content: space-between;
+  padding: 12px 0;
+  line-height: 1.65;
+}
+.meta { font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; flex: 0 0 auto }
+html:lang(en) .award-list .meta { max-width: 32% }
+.project[open] summary > span:first-child { font-weight: 650 }
+.description { font-size: 16px; padding: 4px 0 26px }
+.description p + p { margin-top: 14px }
+.description a { display: inline-block; margin-top: 12px }
+table { width: 100%; margin-top: 12px; border-collapse: collapse; font: 14px/1.5 var(--sans); font-variant-numeric: tabular-nums }
+th, td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--rule) }
+th { font-weight: 500; color: var(--muted) }
+th:first-child, td:first-child { text-align: left; padding-left: 0 }
+.skills div { justify-content: start }
+dt { flex: 0 0 32%; font-size: 16px }
+dd { color: var(--muted); overflow-wrap: anywhere }
+footer { margin-top: 58px; padding-bottom: 12px }
+
+@media (hover:hover) {
+  button:hover, a:hover, .topics summary:hover span { color: var(--ink); text-decoration-color: var(--ink) }
+  .project summary:hover > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--underline); text-underline-offset: .22em }
+}
+@media (max-width: 1100px) {
+  .page { grid-template-columns: minmax(0, 57%) minmax(0, 36%); gap: 7% }
+  aside { height: min(calc(100svh - 2 * var(--gutter)), 58vw) }
+  #bio { font-size: 16.5px }
+  .meta { font-size: 12.5px }
+}
+@media (max-width: 880px) {
+  .page { display: block; max-width: 664px }
+  aside { display: none }
+  h1 { font-size: 36px }
+}
+@media (max-width: 580px) {
+  :root { --gutter: 21px }
+  .page { padding-block: 35px }
+  h1 { font-size: 34px }
+  h2 { font-size: 22px; margin-bottom: 16px }
+  body, #bio { font-size: 16.5px }
+  html:lang(en) #bio, html:lang(en) body { font-size: 17px }
+  .bio-bar { margin: 25px 0 19px }
+  section + section { margin-top: 47px }
+  .topics summary { line-height: 2.16 }
+  .topics summary::before { top: calc(1.08em - 3px) }
+  .research-detail { display: block; padding: 10px 0 18px 21px }
+  .diagram { width: 200px; margin: 16px auto 0 }
+  .project summary, .award-list li, .skills div { flex-direction: column; gap: 4px }
+  html:lang(en) .award-list .meta { max-width: none }
+  .meta { text-align: left; font-size: 13px }
+  .description { font-size: 15.5px }
   table { font-size: 12px }
-  th { padding-left: 6px; line-height: 1.5 }
-  th:first-child { padding-left: 0 }
-  .award-list li { grid-template-columns: auto 1fr; gap: 4px 10px; padding: 14px 0; line-height: 1.6; font-size: 15px }
-  .award-list .icon { width: 20px; height: 20px; align-self: start; margin-top: 2px }
-  .award-list strong { grid-column: 2; font-size: 14px }
-  .skills div { display: block; font-size: 15px }
-  dt { margin-bottom: 4px }
-  footer { margin-top: 42px; padding: 20px 0 30px }
-  dialog { padding: 24px 20px }
-  dialog h2 { font-size: 22px }
-  dialog form { top: 18px; right: 14px }
+  footer { margin-top: 46px }
 }
-@media (max-width: 540px) {
-  .interests article { display: block; padding: 22px }
-  .diagram { width: 224px; height: auto; margin-bottom: 14px }
-}
-@media (max-width: 370px) {
-  .interests article { padding: 16px }
-  .interests h3 { font-size: 17px }
-  .brand img { width: 30px }
-  .signature { font-size: 43px }
-  .roman { font-size: 19px }
-  .btn { padding: 0 13px }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto }
-  * { transition: none !important }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
 }
 @media print {
-  :root { --bar: 0px }
-  header, .actions, footer, .skip, summary, .tile { display: none }
-  .wrap { width: 100% }
-  #about { padding: 0 0 1.5rem }
-  .intro { width: 65% }
-  .landscape { position: absolute; width: 39%; top: 50%; right: 0; transform: translateY(-50%) }
-  .block + .block { margin-top: 2rem }
-  article, .award-list li, .skills div { break-inside: avoid }
-  h2 { break-after: avoid }
-  dialog:not([open]) { display: none }
+  .page { display: block; max-width: none; padding: 0 }
+  .controls, .bio-bar [role="group"], footer, aside, .skip { display: none }
+  section + section { margin-top: 22px }
+  h2, summary { break-after: avoid }
+  tr, li, .skills div { break-inside: avoid }
 }
