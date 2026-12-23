@@ -32,7 +32,7 @@
 
 * { box-sizing: border-box }
 html { scroll-padding-top: 2rem }
-body, h1, h2, h3, p, ul, dl, dd { margin: 0 }
+body, h1, h2, h3, p, ul { margin: 0 }
 body {
   font: 440 17px/1.78 var(--serif);
   color: var(--ink);
@@ -128,9 +128,9 @@ html:lang(zh) [lang="en"], html:lang(en) [lang="zh-CN"] { display: none }
 .diagram { filter: grayscale(1); width: 100% }
 [data-theme="dark"] .diagram { filter: grayscale(1) invert(1) }
 
-.project, .award-list li, .skills div { border-top: 1px solid var(--rule) }
+.project, .award-list li, .skills { border-top: 1px solid var(--rule) }
 .project:last-child, .award-list, .skills { border-bottom: 1px solid var(--rule) }
-.project-heading, .award-list li, .skills div {
+.project-heading, .award-list li {
   display: flex;
   align-items: baseline;
   gap: 22px;
@@ -146,9 +146,7 @@ html:lang(en) .award-list .meta { max-width: 32% }
 .project li + li { margin-top: 8px }
 .project li::marker { color: var(--bullet); font-size: .84em }
 .project strong { font-weight: 720 }
-.skills div { justify-content: start }
-dt { flex: 0 0 32%; font-size: 16px }
-dd { color: var(--muted); overflow-wrap: anywhere }
+.skills { padding: 12px 0; color: var(--muted); text-wrap: balance }
 footer { margin-top: 58px; padding-bottom: 12px }
 
 @media (hover:hover) {
@@ -180,7 +178,7 @@ footer { margin-top: 58px; padding-bottom: 12px }
   html:lang(zh) :is(.topics p, .project p, .project li) { text-wrap: balance }
   .project { padding: 18px 0 22px }
   .project-heading { margin-bottom: 9px }
-  .project-heading, .award-list li, .skills div { flex-direction: column; gap: 4px }
+  .project-heading, .award-list li { flex-direction: column; gap: 4px }
   html:lang(en) .award-list .meta { max-width: none }
   .meta { text-align: left; font-size: 13px }
   footer { margin-top: 46px }
@@ -193,5 +191,5 @@ footer { margin-top: 58px; padding-bottom: 12px }
   .controls, footer, aside, .skip { display: none }
   section + section { margin-top: 22px }
   h2, h3, .project-heading { break-after: avoid }
-  li, .skills div { break-inside: avoid }
+  li, .skills { break-inside: avoid }
 }
