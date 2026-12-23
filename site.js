@@ -1,7 +1,6 @@
 const root = document.documentElement;
 const theme = document.querySelector('#theme');
 const language = document.querySelector('#language');
-const versions = [...document.querySelectorAll('.bio-bar button')];
 const translations = [...document.querySelectorAll('[data-en]')].map(node => ({
   node, zh: node.textContent, en: node.dataset.en
 }));
@@ -46,23 +45,3 @@ theme.addEventListener('click', () => {
   savePreference('theme', root.dataset.theme);
   labelTheme();
 });
-
-versions.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    versions.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    document.querySelector('#bio').classList.toggle('long', index === 1);
-  });
-});
-
-function showLinkedProject() {
-  const target = document.getElementById(location.hash.slice(1));
-  if (target?.matches('details.project')) target.open = true;
-}
-
-window.addEventListener('hashchange', showLinkedProject);
-document.querySelectorAll('.extended a').forEach(link => {
-  link.addEventListener('click', () => {
-    document.getElementById(link.hash.slice(1)).open = true;
-  });
-});
-showLinkedProject();

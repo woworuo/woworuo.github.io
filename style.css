@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Page Serif SC";
-  src: url("assets/fonts/serif-sc.woff2") format("woff2");
+  src: url("assets/fonts/serif-sc.woff2?v=3") format("woff2");
   font-weight: 200 900;
   font-display: swap;
   unicode-range: U+3000-9FFF, U+F900-FAFF, U+FF00-FFEF;
@@ -40,7 +40,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 html:lang(en) body { font-weight: 400; line-height: 1.6 }
-a, .topics summary span {
+a {
   color: var(--muted);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -48,7 +48,7 @@ a, .topics summary span {
   text-underline-offset: .21em;
   text-decoration-skip-ink: auto;
 }
-button, summary, a { cursor: pointer; touch-action: manipulation }
+button, a { cursor: pointer; touch-action: manipulation }
 button {
   border: none;
   background: none;
@@ -56,18 +56,16 @@ button {
   font: inherit;
   color: inherit;
 }
-button, a, summary { transition: color .16s ease, text-decoration-color .16s ease }
+button, a { transition: color .16s ease, text-decoration-color .16s ease }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
 .skip { position: fixed; top: -100px; left: 20px; padding: 8px; z-index: 1; background: var(--paper) }
 .skip:focus { top: 10px }
 ul { list-style: none; padding: 0 }
-summary { list-style: none }
-summary::-webkit-details-marker { display: none }
 img { display: block; max-width: 100%; height: auto }
 section + section { margin-top: 56px }
-p + p, .extended { margin-top: 21px }
+p + p { margin-top: 21px }
 h2 { font-size: 23px; line-height: 1.4; font-weight: 680; letter-spacing: -.022em; margin-bottom: 19px }
-h3 { font-size: 1em; font-weight: 670; margin: 19px 0 6px }
+h3 { font-size: 17px; line-height: 1.55; font-weight: 680 }
 
 .page {
   display: grid;
@@ -99,7 +97,7 @@ aside img {
 }
 [data-theme="dark"] aside img { filter: brightness(.86) }
 
-header, .bio-bar, .controls, .bio-bar [role="group"], footer {
+header, .controls, footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -116,46 +114,23 @@ h1 a { color: var(--ink); text-decoration: none }
 #theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
 .sun, [data-theme="dark"] .moon { display: none }
 [data-theme="dark"] .sun { display: inline }
-.bio-bar { margin: 32px 0 20px; border-bottom: 1px solid var(--rule) }
-.bio-bar h2 { font: inherit; letter-spacing: normal; margin: 0 }
-.bio-bar [role="group"] { gap: 18px }
-.bio-bar button { position: relative; padding-block: 11px; min-width: 2em }
-.bio-bar button[aria-pressed="true"] { color: var(--ink) }
-.bio-bar button[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 1px;
-  background: currentColor;
-}
-html:lang(zh) #bio > [lang="en"], html:lang(en) #bio > [lang="zh-CN"], #bio:not(.long) .extended { display: none }
+.bio-bar { margin: 32px 0 20px; padding: 11px 0; border-bottom: 1px solid var(--rule); letter-spacing: normal }
+html:lang(zh) [lang="en"], html:lang(en) [lang="zh-CN"] { display: none }
 
-.topics summary { position: relative; padding-left: 21px; width: fit-content; line-height: 1.95 }
-.topics summary::before {
-  content: "";
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  top: calc(.975em - 3px);
-  left: 2px;
-  background: var(--bullet);
-}
-.topics [open] summary span { color: var(--ink); text-decoration-color: currentColor }
-.topics [open] summary::before { background: var(--ink) }
-.research-detail {
+.topics li {
   display: grid;
-  grid-template-columns: 1fr 32%;
+  grid-template-columns: minmax(0, 1fr) 30%;
   align-items: center;
   gap: 22px;
-  padding: 12px 0 19px 21px;
-  font-size: 16px;
 }
+.topics li + li { margin-top: 23px }
+.topics p { margin-top: 5px; font-size: 16px }
 .diagram { filter: grayscale(1); width: 100% }
 [data-theme="dark"] .diagram { filter: grayscale(1) invert(1) }
 
 .project, .award-list li, .skills div { border-top: 1px solid var(--rule) }
 .project:last-child, .award-list, .skills { border-bottom: 1px solid var(--rule) }
-.project summary, .award-list li, .skills div {
+.project-heading, .award-list li, .skills div {
   display: flex;
   align-items: baseline;
   gap: 22px;
@@ -165,22 +140,19 @@ html:lang(zh) #bio > [lang="en"], html:lang(en) #bio > [lang="zh-CN"], #bio:not(
 }
 .meta { font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; flex: 0 0 auto }
 html:lang(en) .award-list .meta { max-width: 32% }
-.project[open] summary > span:first-child { font-weight: 650 }
-.description { font-size: 16px; padding: 4px 0 26px }
-.description p + p { margin-top: 14px }
-.description a { display: inline-block; margin-top: 12px }
-table { width: 100%; margin-top: 12px; border-collapse: collapse; font: 14px/1.5 var(--sans); font-variant-numeric: tabular-nums }
-th, td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--rule) }
-th { font-weight: 500; color: var(--muted) }
-th:first-child, td:first-child { text-align: left; padding-left: 0 }
+.project { font-size: 16px; padding: 21px 0 24px }
+.project-heading { padding: 0; margin-bottom: 9px }
+.project ul { padding-left: 1.28em; list-style: disc; margin-top: 10px }
+.project li + li { margin-top: 8px }
+.project li::marker { color: var(--bullet); font-size: .84em }
+.project strong { font-weight: 720 }
 .skills div { justify-content: start }
 dt { flex: 0 0 32%; font-size: 16px }
 dd { color: var(--muted); overflow-wrap: anywhere }
 footer { margin-top: 58px; padding-bottom: 12px }
 
 @media (hover:hover) {
-  button:hover, a:hover, .topics summary:hover span { color: var(--ink); text-decoration-color: var(--ink) }
-  .project summary:hover > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--underline); text-underline-offset: .22em }
+  button:hover, a:hover { color: var(--ink); text-decoration-color: var(--ink) }
 }
 @media (max-width: 1100px) {
   .page { grid-template-columns: minmax(0, 57%) minmax(0, 36%); gap: 7% }
@@ -202,15 +174,15 @@ footer { margin-top: 58px; padding-bottom: 12px }
   html:lang(en) #bio, html:lang(en) body { font-size: 17px }
   .bio-bar { margin: 25px 0 19px }
   section + section { margin-top: 47px }
-  .topics summary { line-height: 2.16 }
-  .topics summary::before { top: calc(1.08em - 3px) }
-  .research-detail { display: block; padding: 10px 0 18px 21px }
-  .diagram { width: 200px; margin: 16px auto 0 }
-  .project summary, .award-list li, .skills div { flex-direction: column; gap: 4px }
+  .topics li { display: block }
+  .diagram { width: 184px; margin: 14px auto 0 }
+  .topics p, .project { font-size: 15.5px }
+  html:lang(zh) :is(.topics p, .project p, .project li) { text-wrap: balance }
+  .project { padding: 18px 0 22px }
+  .project-heading { margin-bottom: 9px }
+  .project-heading, .award-list li, .skills div { flex-direction: column; gap: 4px }
   html:lang(en) .award-list .meta { max-width: none }
   .meta { text-align: left; font-size: 13px }
-  .description { font-size: 15.5px }
-  table { font-size: 12px }
   footer { margin-top: 46px }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -218,8 +190,8 @@ footer { margin-top: 58px; padding-bottom: 12px }
 }
 @media print {
   .page { display: block; max-width: none; padding: 0 }
-  .controls, .bio-bar [role="group"], footer, aside, .skip { display: none }
+  .controls, footer, aside, .skip { display: none }
   section + section { margin-top: 22px }
-  h2, summary { break-after: avoid }
-  tr, li, .skills div { break-inside: avoid }
+  h2, h3, .project-heading { break-after: avoid }
+  li, .skills div { break-inside: avoid }
 }

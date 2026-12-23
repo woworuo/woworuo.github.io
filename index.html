@@ -7,9 +7,9 @@
   <meta name="description" content="刘沃若，华中科技大学计算机科学与技术学院学术型硕士研究生。研究大语言模型推理中的存储系统优化、异构存储与向量检索。">
   <title>刘沃若 · Woruo Liu</title>
   <link rel="icon" href="assets/computer.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
-  <script src="site.js?v=2" defer></script>
+  <script src="site.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#about" data-en="Skip to content">跳至正文</a>
@@ -28,31 +28,15 @@
         </div>
       </header>
       <section id="about" aria-labelledby="bio-title">
-        <div class="bio-bar">
-          <h2 id="bio-title" data-en="Bio">个人简介</h2>
-          <div role="group" aria-labelledby="bio-title">
-            <button type="button" aria-pressed="true" aria-controls="bio" data-en="Default">简版</button>
-            <button type="button" aria-pressed="false" aria-controls="bio" data-en="Long">详版</button>
-          </div>
-        </div>
+        <h2 class="bio-bar" id="bio-title" data-en="Bio">个人简介</h2>
         <div id="bio">
           <div lang="zh-CN">
-            <p>我是刘沃若，本科就读于<a href="https://cs.hust.edu.cn/">华中科技大学计算机科学与技术学院</a>，目前在同院攻读学术型硕士学位。我在<a href="https://wnlo.hust.edu.cn/">武汉光电国家研究中心</a>信息存储及应用实验室做研究，<span class="together">师从冯丹教授。</span></p>
+            <p>我是刘沃若，目前在<a href="https://cs.hust.edu.cn/">华中科技大学计算机科学与技术学院</a>攻读学术型硕士学位，本科也就读于该院（2022 年 9 月至 2026 年 6 月）。我在<a href="https://wnlo.hust.edu.cn/">武汉光电国家研究中心</a>信息存储及应用实验室做研究，<span class="together">师从冯丹教授。</span></p>
             <p>我研究大语言模型推理中的存储系统优化，尤其关注如何利用 SSD 和<span class="together">高带宽闪存（HBF）</span>扩展推理系统，支持更大的模型和更长的上下文。</p>
-            <div class="extended">
-              <p>2022 年 9 月至 2026 年 6 月，我在华科读计算机科学与技术专业。本科期间，我用 Go 做过分布式键值存储系统 <a href="#tinykv">tinyKV</a>，也和队友一起用 <a href="#deeplab">DeepLabV3+</a> 识别钢材表面的细小划痕。</p>
-              <p>我的本科毕业设计是 <a href="#astraann">AstraANN</a>。当一亿条向量的完整图索引放在 SSD 上时，每次查询都需要等待读盘。我把读取下一个节点和计算当前节点的距离放进同一条流水线，也研究了持续写入时如何减少查询延迟的波动。</p>
-              <p>现在，我把这个问题带到了大模型推理中。模型权重和 KV Cache 的访问规律不同，哪些数据应该留在显存里，哪些可以提前从闪存读入？这是我想弄清楚的问题。</p>
-            </div>
           </div>
           <div lang="en">
-            <p>I’m Woruo Liu. I earned my bachelor’s degree at the <a href="https://cs.hust.edu.cn/">School of Computer Science and Technology at HUST</a>, where I’m now pursuing a research master’s degree. I work with Prof. Dan Feng in the Information Storage and Applications Laboratory at the <a href="https://wnlo.hust.edu.cn/">Wuhan National Laboratory for Optoelectronics</a>.</p>
+            <p>I’m Woruo Liu, a research master’s student at the <a href="https://cs.hust.edu.cn/">School of Computer Science and Technology, Huazhong University of Science and Technology</a>. I also studied here as an undergraduate from September 2022 to June 2026. I work with Prof. Dan Feng in the Information Storage and Applications Laboratory at the <a href="https://wnlo.hust.edu.cn/">Wuhan National Laboratory for Optoelectronics</a>.</p>
             <p>I study storage systems for large language model inference. I’m particularly interested in how SSDs and high-bandwidth flash (HBF) can help run larger models and handle longer contexts with limited GPU memory.</p>
-            <div class="extended">
-              <p>From September 2022 to June 2026, I studied computer science at Huazhong University of Science and Technology. I built a distributed key-value store in Go through <a href="#tinykv">tinyKV</a> and worked with teammates on a <a href="#deeplab">DeepLabV3+ model</a> to detect fine scratches on steel.</p>
-              <p>For my bachelor’s thesis, I worked on <a href="#astraann">AstraANN</a>. Searching a graph of 100 million vectors on SSD meant waiting for disk reads at each step. I pipelined reads of upcoming nodes with distance calculations and studied how to keep query latency stable during continuous inserts.</p>
-              <p>I’m now exploring a related question in inference. Model weights and the KV cache have different access patterns. Which data should stay in GPU memory, and which can we read from flash ahead of time?</p>
-            </div>
           </div>
         </div>
       </section>
@@ -60,79 +44,96 @@
         <h2 id="research-title" data-en="Research interests">研究兴趣</h2>
         <ul class="topics">
           <li>
-            <details>
-              <summary><span data-en="LLM Architecture &amp; Inference">大语言模型架构与推理优化</span></summary>
-              <div class="research-detail">
-                <p data-en="I study how sparse attention and mixture-of-experts (MoE) routing affect data access, and how to reduce the cost of reading and writing the KV cache during long-context inference.">关注稀疏注意力与混合专家模型（MoE）如何改变数据访问模式，探索降低长上下文推理中 KV Cache 读写开销的方法。</p>
-                <img class="diagram" loading="lazy" src="assets/attention.svg" alt="" width="260" height="124">
-              </div>
-            </details>
+            <div>
+              <h3 data-en="LLM Architecture &amp; Inference">大语言模型架构与推理优化</h3>
+              <p data-en="I study how sparse attention and mixture-of-experts (MoE) routing affect data access, and how to reduce the cost of reading and writing the KV cache during long-context inference.">关注稀疏注意力与混合专家模型（MoE）如何改变数据访问模式，探索降低长上下文推理中 KV Cache 读写开销的方法。</p>
+            </div>
+            <img class="diagram" loading="lazy" src="assets/attention.svg" alt="" width="260" height="124">
           </li>
           <li>
-            <details>
-              <summary><span data-en="Heterogeneous Memory &amp; Storage">异构存储系统</span></summary>
-              <div class="research-detail">
-                <p data-en="I study where to place model weights and cached states across GPU L2 cache, HBM, DRAM and HBF, considering each tier’s capacity, bandwidth and latency.">根据 GPU L2 Cache、HBM、DRAM 与 HBF 的容量、带宽和延迟，设计面向大模型推理的分层存储系统，研究权重与缓存数据的跨层迁移。</p>
-                <img class="diagram" loading="lazy" src="assets/memory.svg" alt="" width="260" height="124">
-              </div>
-            </details>
+            <div>
+              <h3 data-en="Heterogeneous Memory &amp; Storage">异构存储系统</h3>
+              <p data-en="I study where to place model weights and cached states across GPU L2 cache, HBM, DRAM and HBF, considering each tier’s capacity, bandwidth and latency.">根据 GPU L2 Cache、HBM、DRAM 与 HBF 的容量、带宽和延迟，设计面向大模型推理的分层存储系统，研究权重与缓存数据的跨层迁移。</p>
+            </div>
+            <img class="diagram" loading="lazy" src="assets/memory.svg" alt="" width="260" height="124">
           </li>
           <li>
-            <details>
-              <summary><span data-en="Vector Databases">向量数据库</span></summary>
-              <div class="research-detail">
-                <p data-en="I study SSD graph layouts and approximate nearest neighbor search together, with a focus on keeping large-scale vector search latency stable during updates.">面向大规模向量检索，结合 SSD 的读写特性设计图索引布局和近似最近邻搜索算法，关注动态更新时检索延迟的稳定性。</p>
-                <img class="diagram" loading="lazy" src="assets/graph.svg" alt="" width="260" height="124">
-              </div>
-            </details>
+            <div>
+              <h3 data-en="Vector Databases">向量数据库</h3>
+              <p data-en="I study SSD graph layouts and approximate nearest neighbor search together, with a focus on keeping large-scale vector search latency stable during updates.">面向大规模向量检索，结合 SSD 的读写特性设计图索引布局和近似最近邻搜索算法，关注动态更新时检索延迟的稳定性。</p>
+            </div>
+            <img class="diagram" loading="lazy" src="assets/graph.svg" alt="" width="260" height="124">
           </li>
         </ul>
       </section>
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title" data-en="Projects">项目经历</h2>
-        <details class="project" id="astraann">
-          <summary>
-            <span data-en="AstraANN, an SSD-based vector database engine">AstraANN · 面向 SSD 的向量数据库内核</span>
+        <article class="project" id="astraann">
+          <div class="project-heading">
+            <h3 data-en="AstraANN, an SSD-based vector database engine">AstraANN · 面向 SSD 的向量数据库内核</h3>
             <span class="meta" data-en="2026">2026 年</span>
-          </summary>
-          <div class="description">
-            <p data-en="For my undergraduate thesis, I kept compressed vectors in memory and the full graph index on SSD. The engine overlaps distance computations with asynchronous reads and reuses fixed-size slots for out-of-place updates.">这是我的本科毕业设计。我将压缩向量保存在内存中，完整图索引放在 SSD 上。检索时用流水线让距离计算与异步读取并行，插入时复用定长记录的空闲槽位，减少索引更新对前台查询的干扰。</p>
-            <h3><span data-en="Benchmark results">实验结果</span></h3>
-            <p data-en="In my thesis benchmarks, static search at Recall@10 of about 0.90 showed the following changes relative to DiskANN on a dual Intel Xeon Gold 6430 server with a 3.2 TB NVMe SSD.">毕业设计在双路 Intel Xeon Gold 6430、3.2 TB NVMe SSD 的服务器上测试静态索引。下表为 Recall@10 约为 0.90 时，相对 DiskANN 的变化。</p>
-            <table>
-              <thead><tr><th data-en="Dataset">数据集</th><th data-en="Mean latency, 1 thread">单线程平均延迟</th><th data-en="Throughput, 128 threads">128 线程吞吐量</th></tr></thead>
-              <tbody>
-                <tr><td>SIFT100M</td><td>−32%</td><td>+28%</td></tr>
-                <tr><td>DEEP100M</td><td>−35%</td><td>+21%</td></tr>
-              </tbody>
-            </table>
           </div>
-        </details>
-        <details class="project" id="tinykv">
-          <summary>
-            <span data-en="tinyKV, a distributed key-value store">tinyKV · 分布式键值存储系统</span>
+          <div lang="zh-CN">
+            <p>本科毕业设计。用 C++17 开发面向亿级向量检索的数据库内核，在内存中保留压缩向量，将完整图索引存放在 NVMe SSD 上。</p>
+            <ul>
+              <li>基于 io_uring 实现<strong>流水线检索</strong>。异步读取候选节点的同时，用 AVX-512 计算已读向量的距离，减少图遍历中的 I/O 等待。</li>
+              <li>采用<strong>异地插入</strong>策略，复用定长记录的空闲槽位，由后台线程异步写回索引页，减少持续插入对前台查询的干扰。</li>
+              <li>在 SIFT100M 和 DEEP100M 上，Recall@10 约为 0.90 时，相比 DiskANN，单线程平均查询延迟分别<strong>降低 32% 和 35%</strong>，128 线程吞吐量分别<strong>提高 28% 和 21%</strong>。</li>
+            </ul>
+          </div>
+          <div lang="en">
+            <p>For my bachelor’s thesis, I built a C++17 engine for searching 100 million vectors. It keeps compressed vectors in memory and the full graph index on an NVMe SSD.</p>
+            <ul>
+              <li>Implemented <strong>pipelined graph search</strong> with io_uring. While the SSD fetched new candidates, AVX-512 instructions computed distances for vectors already in memory.</li>
+              <li>Implemented <strong>out-of-place inserts</strong> by reusing fixed-size record slots and flushing index pages asynchronously to reduce interference with queries.</li>
+              <li>At roughly 0.90 Recall@10 on SIFT100M and DEEP100M, mean single-thread latency fell by <strong>32% and 35%</strong> and throughput at 128 threads rose by <strong>28% and 21%</strong>, respectively, compared with DiskANN.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="project" id="tinykv">
+          <div class="project-heading">
+            <h3 data-en="tinyKV, a distributed key-value store">tinyKV · 分布式键值存储系统</h3>
             <span class="meta" data-en="Jul–Aug 2025">2025 年 7–8 月</span>
-          </summary>
-          <div class="description">
-            <p data-en="In the PingCAP Talent Plan project, I built a distributed key-value store in Go. BadgerDB provides local persistence, Raft replicates writes, and a Percolator-style transaction layer combines MVCC and two-phase commit.">在 PingCAP Talent Plan 项目中，用 Go 构建分布式键值存储系统。底层封装 BadgerDB 实现持久化，通过 Raft 复制日志，在事务层结合多版本并发控制与两阶段提交。</p>
-            <h3><span data-en="Implementation">实现细节</span></h3>
-            <p data-en="Each Region keeps its own Raft log. Replicas elect a leader, apply committed entries to a state machine, and recover from snapshots after log compaction.">每个 Region 维护独立的 Raft 日志。副本通过选举确定 Leader，将已提交的日志应用到状态机，并借助快照恢复日志压缩前的状态。</p>
-            <p data-en="The transaction layer separates data, locks and commit records into column families. It uses timestamps to find visible versions and resolves stale locks through transaction status checks and rollback.">事务层按 Percolator 模型将数据、锁和提交记录写入不同列族。读取时根据时间戳选择可见版本，并通过事务状态检查和回滚处理残留锁。</p>
-            <a href="https://github.com/talent-plan/tinykv" rel="noreferrer" target="_blank" data-en="Course repository ↗">课程原始仓库 ↗</a>
           </div>
-        </details>
-        <details class="project" id="deeplab">
-          <summary>
-            <span data-en="Lightweight semantic segmentation with DeepLabV3+">基于 DeepLabV3+ 的轻量级语义分割模型</span>
+          <div lang="zh-CN">
+            <p>在 <a href="https://github.com/talent-plan/tinykv">PingCAP Talent Plan</a> 课程项目中，用 Go 实现支持多副本复制和分布式事务的键值存储系统。</p>
+            <ul>
+              <li>基于 <strong>BadgerDB</strong> 封装 Storage 接口，用键前缀区分列族，支持单键读写、批量写入和范围扫描。</li>
+              <li>实现 <strong>Raft 的 Leader 选举与日志复制</strong>，将已提交的日志应用到状态机，通过日志压缩控制存储开销，利用快照让落后副本恢复同步。</li>
+              <li>基于 Percolator 模型实现<strong>多版本并发控制（MVCC）与两阶段提交</strong>，按时间戳读取可见版本，通过事务状态检查和回滚清理残留锁。</li>
+            </ul>
+          </div>
+          <div lang="en">
+            <p>Built a replicated key-value store with distributed transactions in Go as part of the <a href="https://github.com/talent-plan/tinykv">PingCAP Talent Plan course</a>.</p>
+            <ul>
+              <li>Built the storage interface on <strong>BadgerDB</strong>, using key prefixes to separate column families for point reads and writes, batched writes and range scans.</li>
+              <li>Implemented <strong>Raft leader election and log replication</strong>, applied committed entries to the state machine, and used log compaction and snapshots to bound log growth and catch up lagging replicas.</li>
+              <li>Implemented <strong>MVCC and two-phase commit</strong> following the Percolator model. Used timestamps to select visible versions and transaction status checks and rollbacks to resolve stale locks.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="project" id="deeplab">
+          <div class="project-heading">
+            <h3 data-en="Lightweight semantic segmentation with DeepLabV3+">基于 DeepLabV3+ 的轻量级语义分割模型</h3>
             <span class="meta" data-en="Jun–Oct 2024">2024 年 6–10 月</span>
-          </summary>
-          <div class="description">
-            <p data-en="For the AIC competition, our team adapted DeepLabV3+ to segment defects in grayscale images of steel. We switched to MobileNetV2, narrowed the ASPP branches and added strip pooling to capture fine scratches. The project won a national third prize.">在 AIC 大赛中，针对钢材灰度图像中的表面缺陷，团队采用 MobileNetV2 作为主干网络，缩减 ASPP 分支的通道数，并引入条形池化来捕捉细长的划痕。项目获算法挑战赛全国三等奖。</p>
-            <h3><span data-en="Model and training">模型与训练</span></h3>
-            <p data-en="We augmented the dataset with right-angle rotations and flips to preserve defect geometry. Training began with a frozen ImageNet-pretrained backbone, followed by fine-tuning and class-specific loss weighting.">用直角旋转和镜像翻转扩充训练集，保留缺陷形状。使用 ImageNet 预训练权重初始化主干网络，先冻结再微调，并动态调整三类缺陷的损失权重。</p>
-            <p data-en="Before decoding, channel and spatial attention refine both high- and low-level features. We used ablation studies to evaluate attention and strip pooling separately.">在解码前对高、低层特征分别施加通道注意力与空间注意力，并用消融实验评估注意力模块和条形池化对分割精度的影响。</p>
           </div>
-        </details>
+          <div lang="zh-CN">
+            <p>与队友用 PyTorch 开发钢材表面缺陷分割模型，获全球校园人工智能算法精英大赛（AIC）算法挑战赛<strong>全国三等奖</strong>。</p>
+            <ul>
+              <li>用 <strong>MobileNetV2</strong> 替换原有的 Xception 主干网络，减少 ASPP 各分支的通道数，降低模型参数量和计算开销。</li>
+              <li>针对细长划痕，在 ASPP 中加入<strong>条形池化</strong>，并在解码前引入<strong>通道注意力与空间注意力</strong>。通过消融实验验证两项改进对分割精度的贡献。</li>
+              <li>用直角旋转和镜像翻转将训练集扩充至<strong>两万余张图像</strong>。加载 ImageNet 预训练权重，先冻结主干网络再微调，动态调整三类缺陷的损失权重。</li>
+            </ul>
+          </div>
+          <div lang="en">
+            <p>Our team built a PyTorch model to segment steel surface defects and won <strong>national third prize</strong> in the AIC Algorithm Challenge.</p>
+            <ul>
+              <li>Replaced Xception with <strong>MobileNetV2</strong> and reduced the channel count in each ASPP branch to cut the parameter count and computation cost.</li>
+              <li>Added <strong>strip pooling</strong> to ASPP to capture thin scratches and applied <strong>channel and spatial attention</strong> before decoding. Ablation studies confirmed that both changes improved segmentation accuracy.</li>
+              <li>Expanded the training set to <strong>over 20,000 images</strong> using right-angle rotations and flips. Froze the ImageNet-pretrained backbone before fine-tuning it and adjusted loss weights across three defect classes during training.</li>
+            </ul>
+          </div>
+        </article>
       </section>
       <section id="awards" aria-labelledby="awards-title">
         <h2 id="awards-title" data-en="Awards">竞赛获奖</h2>
